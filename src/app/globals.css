@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: theme("fontFamily.display");
+  --font-body: theme("fontFamily.body");
+  --font-mono: theme("fontFamily.mono");
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050505;
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: #050505;
+  color: #ffffff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ffffff;
+  color: #050505;
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor — hidden on touch devices via the pointer:fine query  */
+/* ------------------------------------------------------------------ */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utility: mask overflow for line-by-line text reveals                */
+/* ------------------------------------------------------------------ */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-line {
+  display: block;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
+/* Film grain overlay — texture, not decoration: it's the one visual   */
+/* nod to celluloid the whole design allows itself.                    */
+/* ------------------------------------------------------------------ */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus states — always visible, never suppressed                    */
+/* ------------------------------------------------------------------ */
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion — respected globally                                 */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hairline {
+  border-color: #1a1a1a;
+}
+
+.tracked-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+}
